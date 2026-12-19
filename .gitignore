@@ -1,0 +1,22 @@
+node_modules/
+*.log
+.env
+
+# Shared sensitive-file baseline — secrets, keys and runtime state that must never be committed
+
+# Secrets
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+*.mobileprovision
+*.keystore
+*.jks
+credentials*
+
+# Runtime state — sessions, caches and databases written next to the plugin
+*session*.json
+*cache*.json
+*.db

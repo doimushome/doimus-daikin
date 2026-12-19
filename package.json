@@ -1,0 +1,18 @@
+{
+  "name": "doimus-daikin",
+  "version": "0.1.0",
+  "description": "Doimus plugin for Daikin heat pumps and AC units via local API",
+  "license": "MIT",
+  "main": "index.js",
+  "doimus": {
+    "type": "native",
+    "test_action": "testConfig"
+  },
+  "dependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doimushome/doimus-daikin.git"
+  },
+  "bugs": "https://github.com/doimushome/doimus-daikin/issues",
+  "homepage": "https://github.com/doimushome/doimus-daikin#readme"
+}

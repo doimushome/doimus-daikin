@@ -1,0 +1,38 @@
+{
+  "schema": {
+    "ip": {
+      "type": "string",
+      "title": "Daikin IP Address",
+      "placeholder": "192.168.1.50",
+      "description": "The Wi-Fi controller's address on your network. Leave empty to scan automatically.",
+      "discover": {
+        "action": "discover",
+        "params": {},
+        "valueKey": "ip",
+        "labelKey": "name",
+        "hint": "Tap Scan to find your Daikin unit on the network"
+      }
+    },
+    "port": {
+      "type": "integer",
+      "title": "API Port",
+      "default": 3000,
+      "description": "3000 for BRP069 controllers, 80 for newer models.",
+      "advanced": true
+    },
+    "name": {
+      "type": "string",
+      "title": "Device Name",
+      "default": "Daikin AC",
+      "placeholder": "Living Room AC"
+    },
+    "pollInterval": {
+      "type": "integer",
+      "title": "Poll Interval (seconds)",
+      "default": 30,
+      "minimum": 10,
+      "maximum": 600,
+      "advanced": true
+    }
+  }
+}
