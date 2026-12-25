@@ -1,5 +1,6 @@
 const http = require("http");
 const os = require("os");
+const { setTimeout: delay } = require("timers/promises");
 
 let savedApi = null;
 let log = null;
@@ -146,9 +147,9 @@ const DEFAULT_BUDGET_MS = 14000;
 function collectNetworkInfo() {
   const set = new Set();
   let own = null;
-  for (const name of Object.keys(os.networkInterfaces())) {
+  for (const [name, list] of Object.entries(os.networkInterfaces())) {
     const skip = /^(lo|docker\d*|br-|veth|virbr)/.test(name);
-    for (const iface of os.networkInterfaces()[name] || []) {
+    for (const iface of list || []) {
       if (iface.family !== "IPv4" && iface.family !== 4) continue;
       if (iface.internal) continue;
       if (own === null) own = iface.address.replace(/\.\d+$/, "");
@@ -208,8 +209,6 @@ async function probeIdentityOnce(ip, port) {
   };
 }
 
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
 // These adapters allow almost no simultaneous connections: a request opened
 // back-to-back with the previous one is reset with ECONNRESET. Retrying after
 // a short pause is what a separate manual request does successfully.
@@ -264,19 +263,13 @@ async function discoverDaikinCandidates(budgetMs = DEFAULT_BUDGET_MS) {
     for (let i = 1; i <= 254; i++) ips.push(prefix + "." + i);
 
     const found = [];
-    const seen = new Set();
     for (let i = 0; i < ips.length; i += BATCH) {
       if (Date.now() >= deadline) break;
       const batch = ips.slice(i, i + BATCH);
       const probed = await Promise.all(
         batch.flatMap((ip) => PORTS.map((port) => probeDaikin(ip, port))),
       );
-      for (const r of probed) {
-        if (r && !seen.has(r.ip + ":" + r.port)) {
-          seen.add(r.ip + ":" + r.port);
-          found.push(r);
-        }
-      }
+      found.push(...probed.filter(Boolean));
     }
 
     // A usable device ends the search; the remaining subnets are only worth
