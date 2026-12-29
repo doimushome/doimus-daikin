@@ -1,6 +1,6 @@
 {
   "name": "doimus-daikin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Doimus plugin for Daikin heat pumps and AC units via local API",
   "license": "MIT",
   "main": "index.js",
